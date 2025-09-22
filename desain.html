@@ -1,0 +1,170 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us — Example</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --purple:#6e4bd9;
+      --panel-bg:#ffffff;
+      --muted:#666;
+      --input-border:#e3e3e3;
+      --cta:#f08b88;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--purple);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+    }.panel{
+  background:var(--panel-bg);
+  width:86%;
+  max-width:1150px;
+  padding:48px 72px 56px 72px;
+  box-shadow:0 0 0 4px rgba(0,0,0,0.02);
+}
+
+.title{
+  text-align:center;
+  font-family: 'Montserrat', sans-serif;
+  font-size:42px;
+  margin:0 0 12px 0;
+  font-weight:700;
+  color:#111;
+}
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:40px;
+  font-size:16px;
+  font-weight:300;
+}
+
+form{display:flex;gap:30px;align-items:flex-start}
+
+.col{
+  flex:1;
+}
+.col-right{flex:1.05}
+
+label{
+  display:block;
+  margin-bottom:8px;
+  color:#222;
+  font-size:16px;
+}
+
+input[type="text"], input[type="email"], select, textarea{
+  width:100%;
+  padding:14px 16px;
+  border:1px solid var(--input-border);
+  border-radius:2px;
+  outline:none;
+  font-size:16px;
+  background:#fff;
+  font-family:inherit;
+}
+
+select{appearance:none; background-image:linear-gradient(45deg, transparent 50%, #333 50%), linear-gradient(135deg, #333 50%, transparent 50%); background-position:calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px); background-size:8px 8px,8px 8px; background-repeat:no-repeat; padding-right:44px}
+
+.input-group{margin-bottom:26px}
+
+textarea{
+  min-height:260px;
+  resize:vertical;
+}
+
+.checkbox-row{display:flex;align-items:center;gap:10px;margin:12px 0 22px 0}
+
+.cta-wrap{
+  display:flex;align-items:center;justify-content:flex-end;
+}
+
+.btn{
+  background:var(--cta);
+  border:none;
+  color:#fff;
+  padding:14px 48px;
+  font-size:22px;
+  border-radius:12px;
+  cursor:pointer;
+  font-family: 'Montserrat', sans-serif;
+  box-shadow:0 2px 0 rgba(0,0,0,0.03);
+}
+
+/* placeholder styles */
+::placeholder{color:#bbb}
+
+/* small fixes to match layout in the image */
+.left-fields{padding-right:20px}
+.right-fields{padding-left:20px}
+
+/* responsive */
+@media (max-width:900px){
+  form{flex-direction:column}
+  .cta-wrap{justify-content:flex-start}
+  .btn{width:100%}
+}
+
+/* purple select placeholder appearance like image */
+option[disabled]{color:#6e4bd9}
+
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1 class="title">Contact Us</h1>
+    <p class="subtitle">Please take a moment to get in touch, we will get back to you shortly.</p><form>
+  <div class="col left-fields">
+    <div class="input-group">
+      <label for="name">Your Name</label>
+      <input id="name" type="text" placeholder="">
+    </div>
+    <div class="input-group">
+      <label for="email">Email Address</label>
+      <input id="email" type="email" placeholder="">
+    </div>
+    <div class="input-group">
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="text" placeholder="">
+    </div>
+
+    <div class="input-group">
+      <label for="help">How can we help you?</label>
+      <select id="help">
+        <option value="" disabled selected>Choose one</option>
+        <option>General enquiry</option>
+        <option>Support</option>
+        <option>Billing</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="col col-right right-fields">
+    <div class="input-group">
+      <label for="message">Message</label>
+      <textarea id="message" placeholder=""></textarea>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="mailing">
+      <label for="mailing" style="margin:0; font-size:15px; color:#444">Join our mailing list?</label>
+    </div>
+
+    <div class="cta-wrap">
+      <button type="button" class="btn">Send Message</button>
+    </div>
+  </div>
+</form>
+
+  </div>
+</body>
+</html>
